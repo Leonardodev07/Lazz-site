@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lazaro</title>
+<meta name="claude:search" content="Página divertida com o nome Lazaro no centro da tela. Ao clicar, o nome vira Lazz, Lazin e Lazinho. Cada versão tem fonte, cores, animação e confete inspirados na estética de um álbum pop diferente: bege suave com serifa, rosa com rabisco, preto e cinza com letras maiúsculas, e roxo escuro com letra cursiva rosa.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Permanent+Marker&family=DM+Serif+Display&family=Dancing+Script:wght@700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --ink:#5a4636;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#5a4636}}
+:root[data-theme="dark"]{--ink:#5a4636}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{
+  margin:0;height:100%;overflow:hidden;color:var(--ink);background:#d3bfa6;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  -webkit-tap-highlight-color:transparent;user-select:none;
+  transition:color .6s ease;
+}
+body[data-s="0"]{--ink:#5a4636}
+body[data-s="1"]{--ink:#161616}
+body[data-s="2"]{--ink:#111}
+body[data-s="3"]{--ink:#ffb3d6}
+
+.bg{position:fixed;inset:0;opacity:0;transition:opacity .7s ease;z-index:0}
+body[data-s="0"] .b0,body[data-s="1"] .b1,body[data-s="2"] .b2,body[data-s="3"] .b3{opacity:1}
+.b0{background:radial-gradient(ellipse at 50% 35%,#e6d6c0 0%,#c9b498 60%,#b79f82 100%)}
+.b1{background:linear-gradient(180deg,#f7c3d3 0%,#f2a9c1 100%)}
+.b2{background:linear-gradient(180deg,#c9c9ca 0%,#8c8c8e 70%,#6e6e70 100%)}
+.b3{background:radial-gradient(ellipse at 50% 40%,#4b2c57 0%,#2b1836 70%,#1c0f25 100%)}
+
+button.name{
+  all:unset;cursor:pointer;display:flex;justify-content:center;position:relative;z-index:1;
+  font-size:clamp(3.5rem,19vw,12rem);line-height:1.15;padding:.15em .1em;
+  transition:transform .15s;
+}
+button.name:active{transform:scale(.93)}
+button.name:focus-visible{outline:4px dashed var(--ink);outline-offset:8px;border-radius:24px}
+.l{display:inline-block;will-change:transform}
+
+/* 0 · Sweetener: serifa suave, bege, flutuando como nuvem */
+.s0{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+.s0 .l{text-shadow:0 .03em .3em #fff9;
+  animation:drop .9s cubic-bezier(.3,1.5,.5,1) both, float 3.4s ease-in-out infinite;
+  animation-delay:calc(var(--i)*90ms),calc(1s + var(--i)*170ms)}
+@keyframes drop{from{transform:translateY(-120vh) rotate(-30deg)}to{transform:none}}
+@keyframes float{50%{transform:translateY(-.12em) rotate(2deg)}}
+
+/* 1 · thank u, next: rabisco de caneta, letras bagunçadas */
+.s1{font-family:"Permanent Marker","Comic Sans MS",cursive;font-size:clamp(3.2rem,18vw,11rem)}
+.s1 .l{--r:0deg;--sc:1;
+  animation:scribble .45s cubic-bezier(.2,1.4,.4,1) both, shake .5s steps(2) infinite;
+  animation-delay:calc(var(--i)*60ms),.6s}
+.s1 .l:nth-child(1){--r:-12deg;--sc:1.15}.s1 .l:nth-child(2){--r:9deg;--sc:.85}
+.s1 .l:nth-child(3){--r:-6deg;--sc:1.2}.s1 .l:nth-child(4){--r:14deg;--sc:.9}
+@keyframes scribble{from{transform:translateY(-60vh) rotate(180deg) scale(.2);opacity:0}to{transform:rotate(var(--r)) scale(var(--sc));opacity:1}}
+@keyframes shake{0%{transform:rotate(var(--r)) scale(var(--sc)) translate(.02em,-.02em)}100%{transform:rotate(calc(var(--r) + 4deg)) scale(var(--sc)) translate(-.02em,.02em)}}
+
+/* 2 · Dangerous Woman: preto e cinza, caixa alta, pisada firme */
+.s2{font-family:"DM Serif Display",Didot,serif;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(3rem,16vw,10rem)}
+.s2 .l{text-shadow:0 .02em 0 #fff6;transform-origin:50% 100%;
+  animation:stomp .55s cubic-bezier(.6,0,.2,1) both, strut 1.4s ease-in-out infinite;
+  animation-delay:calc(var(--i)*110ms),calc(1s + var(--i)*110ms)}
+@keyframes stomp{0%{transform:translateY(-110vh) scaleY(2.2);opacity:0}60%{opacity:1}75%{transform:translateY(0) scale(1.25,.7)}90%{transform:translateY(-.06em) scale(.95,1.05)}100%{transform:none}}
+@keyframes strut{0%,100%{transform:translateY(0)}50%{transform:translateY(-.07em) skewX(-4deg)}}
+
+/* 3 · Yours Truly: letra cursiva rosa no roxo, estrelinhas */
+.s3{font-family:"Dancing Script","Brush Script MT",cursive;font-weight:700;font-size:clamp(3.2rem,17vw,10.5rem)}
+.s3 .l{text-shadow:0 0 .25em #ff7ac0aa;
+  animation:twirl .7s cubic-bezier(.3,1.7,.5,1) both, twinkle 2.2s ease-in-out infinite;
+  animation-delay:calc(var(--i)*100ms),calc(1s + var(--i)*200ms)}
+@keyframes twirl{from{transform:scale(0) rotate(-360deg)}to{transform:none}}
+@keyframes twinkle{0%,100%{transform:rotate(-4deg) scale(1);filter:brightness(1)}50%{transform:rotate(4deg) scale(1.1);filter:brightness(1.35)}}
+
+.dots{display:flex;gap:.6rem;margin-top:1.5rem;position:relative;z-index:1}
+.dots i{width:.8rem;height:.8rem;border-radius:50%;background:currentColor;opacity:.3;transition:.3s}
+.dots i.on{opacity:1;transform:scale(1.5)}
+.p{position:fixed;pointer-events:none;font-size:1.8rem;z-index:5}
+
+@media (prefers-reduced-motion:reduce){
+  .l{animation:none!important}
+  .bg,body{transition:none}
+}
+</style>
+</head>
+<body data-s="0">
+<div class="bg b0"></div><div class="bg b1"></div><div class="bg b2"></div><div class="bg b3"></div>
+<button class="name s0" id="name"></button>
+<div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+<script>
+const names=["Lazaro","Lazz","Lazin","Lazinho"];
+const bursts=[["☁️","🤍","🍯","✨"],["💅","🩷","💋","📱"],["🐰","🖤","🤍","⚡"],["🎀","💗","✨","🌙"]];
+const gravity=[40,60,120,30];
+const btn=document.getElementById("name"),dots=[...document.querySelectorAll("#dots i")];
+let s=0;
+
+function render(){
+  btn.className="name s"+s;
+  btn.textContent="";
+  [...names[s]].forEach((c,i)=>{
+    const el=document.createElement("span");
+    el.className="l";el.style.setProperty("--i",i);el.textContent=c;
+    btn.appendChild(el);
+  });
+  btn.setAttribute("aria-label",names[s]+". Toque para mudar o nome.");
+  document.body.dataset.s=s;
+  dots.forEach((d,i)=>d.classList.toggle("on",i===s));
+}
+
+function confetti(x,y){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const set=bursts[s];
+  for(let i=0;i<20;i++){
+    const p=document.createElement("span");
+    p.className="p";p.textContent=set[i%set.length];
+    p.style.left=x+"px";p.style.top=y+"px";
+    document.body.appendChild(p);
+    const a=Math.random()*Math.PI*2,d=90+Math.random()*190;
+    p.animate([
+      {transform:"translate(-50%,-50%) scale(.3)",opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+gravity[s]}px)) scale(1.2) rotate(${Math.random()*360}deg)`,opacity:0}
+    ],{duration:900+Math.random()*600,easing:"cubic-bezier(.1,.7,.3,1)"}).onfinish=()=>p.remove();
+  }
+}
+
+btn.addEventListener("click",e=>{
+  s=(s+1)%names.length;
+  render();
+  const r=btn.getBoundingClientRect();
+  confetti(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2);
+});
+render();
+</script>
+</body>
+</html>
